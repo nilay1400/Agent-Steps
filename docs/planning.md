@@ -280,9 +280,6 @@ async def invoke_with_retry(runnable, payload, config=None, attempts=8):
 
 ## Step 2 — `write_todos`: the plan as a tool
 
-`src/basic_agent/plan_tools.py` is unchanged from the journal's corrected
-version:
-
 ```python
 from __future__ import annotations
 from langchain_core.tools import tool
@@ -298,6 +295,14 @@ def write_todos(todos: list[str], done: list[int] | None = None) -> str:
         for i, t in enumerate(todos)
     ]
     return "Current plan:\n" + "\n".join(lines)
+```
+Test:
+
+```bash
+uv run python -c "
+from basic_agent.plan_tools import write_todos
+print(write_todos.invoke({'todos': ['read docs', 'write draft', 'check length'], 'done': [0]}))
+"
 ```
 
 
