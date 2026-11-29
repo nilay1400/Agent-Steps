@@ -401,6 +401,22 @@ def final_text(messages) -> str:
 ```
 
 
+Test the researcher alone, no lead:
+
+```bash
+uv run python -c "
+import asyncio
+from basic_agent.research import researcher, invoke_with_retry
+async def main():
+    r = await invoke_with_retry(researcher,
+        {'messages': [('user', 'Summarize LangGraph in 3 bullets.')]},
+        {'recursion_limit': 8})
+    print(r['messages'][-1].content)
+asyncio.run(main())
+"
+```
+
+
 ## Step 4 — `delegate_research` and the lead agent
 
 `src/basic_agent/lead_agent.py`:
