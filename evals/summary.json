@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "mean-bug",
+      "ok": true,
+      "cause": "ok",
+      "steps": 4,
+      "tokens": 3045,
+      "elapsed": 10.192712545000177
+    },
+    {
+      "id": "mean-bug",
+      "ok": true,
+      "cause": "ok",
+      "steps": 4,
+      "tokens": 2570,
+      "elapsed": 9.903848799000116
+    },
+    {
+      "id": "mean-bug",
+      "ok": false,
+      "cause": "harness",
+      "steps": 0,
+      "tokens": 0,
+      "elapsed": 45.79003639800021
+    },
+    {
+      "id": "route-weather",
+      "ok": false,
+      "cause": "model",
+      "steps": 1,
+      "tokens": 681,
+      "elapsed": 2.40439176999962
+    },
+    {
+      "id": "route-weather",
+      "ok": false,
+      "cause": "model",
+      "steps": 1,
+      "tokens": 778,
+      "elapsed": 2.800180444000034
+    },
+    {
+      "id": "route-weather",
+      "ok": false,
+      "cause": "model",
+      "steps": 1,
+      "tokens": 716,
+      "elapsed": 2.9142678210000668
+    }
+  ],
+  "summary": {
+    "ok": 2,
+    "model": 3,
+    "harness": 1,
+    "provider": 0
+  }
+}
