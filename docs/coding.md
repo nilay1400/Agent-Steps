@@ -653,6 +653,4 @@ An agent can pass `pytest` by emptying `test_stats.py` or writing an auto-import
 | `route-weather` fails every run (`cause=model`) | Model calls `get_weather(city="Oslo")` without `units="F"` | Improve tool parameter descriptions (`Annotated`/`Field`) or prompt |
 
 ---
-evals/summary.json
-EOF
-```
+
