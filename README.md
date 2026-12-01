@@ -6,8 +6,11 @@ Hands-on projects for the AI Agents course. Each session has a build journal.
 
 | Session | Topic | Build journal | Status |
 |---|---|---|---|
-| 1 | What is an agent? Definition, the loop, tool calls are just text, the harness | [Project 1 — Basic Agent with Two Tools](docs/project-1-basic-agent.md) | ✅ Working |
-| 2 | Tool use: schemas, parallel calls, code as action, constrained decoding, MCP | [Project 2 — MCP Tools, Sandboxed Code, and Routing Tests](docs/project-2-mcp-tools.md) | ✅ Working |
+| 1 | What is an agent? | [Project 1 — Basic Agent with Two Tools](docs/basic_tool_call.md) | ✅ Working |
+| 2 | Tool use | [Project 2 — MCP Tools, Sandboxed Code, and Routing Tests](docs/tool_use_mcp.md) | ✅ Working |
+| 3 | Context & memory | [Project 3 — Measure, Compact, and Remember](docs/memory.md) | ✅ Working |
+| 4 | Planning & Sub-Agents | [Project 4 —  Planning, Checking, and Sub-agents](docs/planning.md) | ✅ Working |
+| 5 | Environments & evals | [Project 5 —  A Coding Agent and Its Evals](docs/coding.md) | ✅ Working |
 
 ---
 ## Repository layout
