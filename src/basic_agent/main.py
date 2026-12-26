@@ -6,7 +6,8 @@ from langchain.agents import create_agent          # NEW, non-deprecated import
 from .tools import add, get_weather
 
 # Load .env explicitly — walks up to ~/agents-course/.env
-load_dotenv(Path(__file__).resolve().parents[3] / ".env")
+#load_dotenv(Path(__file__).resolve().parents[3] / ".env")
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 llm = ChatOpenAI(
     model=os.getenv("MODEL", "llama-3.1-8b-instant"),
