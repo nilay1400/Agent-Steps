@@ -1,78 +1,38 @@
-from __future__ import annotations
+"""Small, explicit capabilities; no shell tool and no host Python execution."""
 
-import re
-import subprocess
-import sys
-from pathlib import Path
-from uuid import uuid4
+import json
 
 from langchain_core.tools import tool
 
-OUTPUTS = Path("outputs")
+from basic_agent.sandbox import DockerSandbox
+from basic_agent.workspace import Workspace, files
 
 
-def clip(text: str, limit: int = 4000) -> str:
-    if len(text) <= limit:
-        return text
-    OUTPUTS.mkdir(exist_ok=True)
-    path = OUTPUTS / f"{uuid4().hex}.txt"
-    path.write_text(text)
-    return text[:limit] + f"\n... [truncated: full output in {path}]"
-
-
-def make_coding_tools(root: Path):
-    """Return the four coding tools, all fenced to this workspace root."""
-    root = root.resolve()
-
-    def safe(path: str) -> Path:
-        p = (root / path).resolve()
-        if not p.is_relative_to(root):
-            raise ValueError(f"path {path!r} is outside the workspace")
-        return p
+def make_coding_tools(workspace: Workspace, sandbox: DockerSandbox) -> dict:
+    @tool
+    def list_files() -> str:
+        """List the task's files with paths relative to the workspace."""
+        return "\n".join(files(workspace.root))[:12_000]
 
     @tool
-    def read_file(path: str) -> str:
-        """Read a text file in the workspace."""
-        return clip(safe(path).read_text())
+    def read_file(path: str, start_line: int = 1, line_count: int = 150) -> str:
+        """Read a UTF-8 file with line numbers. Paginate large files with start_line."""
+        if start_line < 1 or not 1 <= line_count <= 200:
+            raise ValueError("start_line >= 1; line_count between 1 and 200.")
+        lines = workspace.safe(path).read_text(encoding="utf-8").splitlines()
+        end = min(len(lines), start_line + line_count - 1)
+        text = "\n".join(f"{i + 1}: {lines[i]}" for i in range(start_line - 1, end))
+        return f"Lines {start_line}-{end} of {len(lines)}\n{text}"[:16_000]
 
     @tool
     def write_file(path: str, content: str) -> str:
-        """Replace a workspace file's entire content."""
-        if Path(path).name == "conftest.py":
-            return "refused: conftest.py is not writable by the agent"
-        safe(path).write_text(content)
-        return "written"
-
-    @tool
-    def grep(pattern: str, path: str = ".") -> str:
-        """Search workspace files for a regex pattern. Returns file:line: content."""
-        target = safe(path)
-        files = [target] if target.is_file() else [
-            f for f in target.rglob("*")
-            if f.is_file() and not any(part.startswith(".") for part in f.parts)
-        ]
-        hits = []
-        for f in files:
-            try:
-                text = f.read_text()
-            except (UnicodeDecodeError, IsADirectoryError):
-                continue
-            for i, line in enumerate(text.splitlines(), 1):
-                if re.search(pattern, line):
-                    hits.append(f"{f.relative_to(root)}:{i}: {line.strip()[:200]}")
-                    if len(hits) >= 50:
-                        break
-            if len(hits) >= 50:
-                break
-        return clip("\n".join(hits)) if hits else f"No matches for {pattern!r}"
+        """Create or replace a Python source file. Tests and config cannot be changed."""
+        workspace.write(path, content)
+        return f"Written: {path}"
 
     @tool
     def run_tests() -> str:
-        """Run the test suite. Returns pass/fail and the end of the output."""
-        out = subprocess.run(
-            [sys.executable, "-m", "pytest", "-q"],
-            cwd=root, capture_output=True, text=True, timeout=120,
-        )
-        return clip(out.stdout + out.stderr, limit=3000)
+        """Execute all original reference tests in Docker; return exit code and output."""
+        return json.dumps(sandbox.run_tests(workspace).to_dict(), ensure_ascii=False)
 
-    return [read_file, write_file, grep, run_tests]
+    return {t.name: t for t in (list_files, read_file, write_file, run_tests)}

@@ -1,0 +1,12 @@
+{
+  "task": "Check reference tests",
+  "status": "failed",
+  "final_tests": {
+    "exit_code": 1,
+    "output": "..F                                                                      [100%]\nReference checks: 2 passed; 0 skipped/xfail (must be zero).\n\n=================================== FAILURES ===================================\n____________________________ test_mean_known_values ____________________________\n\n    def test_mean_known_values():\n>       assert mean([1, 2, 3]) == 2\nE       assert 3.0 == 2\nE        +  where 3.0 = mean([1, 2, 3])\n\n/reference/test_stats.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED ../reference/test_stats.py::test_mean_known_values - assert 3.0 == 2\n1 failed, 2 passed in 0.04s\n",
+    "timed_out": false,
+    "passed": false
+  },
+  "changed_files": [],
+  "workspace": "C:\\Users\\saminshahbazi\\Documents\\GitHub\\work_proj\\Agent-Steps\\runs\\3e282e9199d741baa7934bbbf0271b37\\workspace"
+}

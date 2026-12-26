@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from basic-agent!")
+"""A minimal coding agent: model, tools, workspace, and test sandbox."""

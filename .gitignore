@@ -1,14 +1,20 @@
-# Python-generated files
+# Local secrets and environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python and tools
 __pycache__/
 *.py[oc]
+.pytest_cache/
 build/
 dist/
 wheels/
 *.egg-info
+.idea/
+.vscode/
 
-# Virtual environments
-.venv
-.env
-.venv/
-__pycache__/
-*.pyc
+# Per-run workspaces, reports, and traces
+#runs/

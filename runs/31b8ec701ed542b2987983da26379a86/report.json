@@ -1,0 +1,20 @@
+{
+  "task": "فایل detect.py را ایجاد کنید و در آن تابع detect(image_path) را بنویسید؛ این تابع باید با استفاده از YOLO اشیای موجود در تصویر را تشخیص دهد. خروجی تابع باید فهرستی از دیکشنری‌ها باشد که هرکدام کلیدهای label (رشته)، confidence (عدد اعشاری بین ۰ تا ۱) و box (به‌شکل [x1, y1, x2, y2] و برحسب پیکسل) را داشته باشند. پیش از اعلام پایان کار، آزمون‌ها را اجرا کنید.\nوزن مدل در مسیر /opt/models/yolov8n.pt موجود است.",
+  "status": "passed",
+  "steps": 6,
+  "tool_calls": 6,
+  "tokens": 6547,
+  "summary": "فایل `detect.py` ایجاد شد و تابع `detect(image_path)` پیاده‌سازی شد.\n\n- از YOLO و وزن محلی `/opt/models/yolov8n.pt` استفاده می‌کند.\n- خروجی، فهرستی از دیکشنری‌ها با کلیدهای `label`، `confidence` و `box` است؛ مختصات کادرها به‌شکل `[x1, y1, x2, y2]` و برحسب پیکسل هستند.\n- مدل فقط یک‌بار بارگذاری می‌شود و در صورت نبود تشخیص، فهرست خالی برمی‌گردد.\n- اجرای آن به کتابخانهٔ `ultralytics` و فایل وزن محلی نیاز دارد.\n\nآزمون‌ها اجرا شدند: **۱ آزمون موفق، بدون شکست یا آزمون ردشده**.",
+  "error": null,
+  "final_tests": {
+    "exit_code": 0,
+    "output": ".                                                                        [100%]\nReference checks: 1 passed; 0 skipped/xfail (must be zero).\n\n1 passed in 2.66s\n",
+    "timed_out": false,
+    "passed": true
+  },
+  "integrity_verified": true,
+  "changed_files": [
+    "detect.py"
+  ],
+  "workspace": "C:\\Users\\saminshahbazi\\Documents\\GitHub\\work_proj\\Agent-Steps\\runs\\31b8ec701ed542b2987983da26379a86\\workspace"
+}
