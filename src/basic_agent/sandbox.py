@@ -51,7 +51,7 @@ class DockerSandbox:
             "docker", "run", "--rm", "--pull", "never", "--name", name,
             "--network", "none", "--read-only", "--cap-drop", "ALL",
             "--security-opt", "no-new-privileges", "--user", "65534:65534",
-            "--memory", "256m", "--memory-swap", "256m", "--cpus", "1",
+            "--memory", "2g", "--memory-swap", "2g", "--cpus", "1",
             "--pids-limit", "64", "--ulimit", "nofile=256:256",
             "--log-driver", "none", "--init",
             "--tmpfs", "/tmp:rw,noexec,nosuid,size=32m,mode=1777",
